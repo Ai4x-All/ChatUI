@@ -165,7 +165,7 @@ const Message = (props: MessageProps) => {
             shape={shape || 'circle'}
             alt={name}
             url={user.url}
-            className={user.hidUser ? 'Opacity_0' : ''}
+            className={user.hidUser ? 'Opacity_0' : user.type}
             onClick={avatarClickable ? handleAvatarClick : undefined}
           />
         )}
