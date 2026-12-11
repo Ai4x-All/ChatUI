@@ -65,6 +65,10 @@ export interface MessageProps {
    */
   renderMessageContent?: (message: MessageProps) => React.ReactNode;
   /**
+   * 渲染人名后的额外信息，返回 null 时省略额外信息。
+   */
+  renderMessageAuthor?: (message: MessageProps) => React.ReactNode;
+  /**
    * 点击头像回调
    */
   onAvatarClick?: (message: MessageProps, event: React.MouseEvent<HTMLElement>) => void;
@@ -81,6 +85,7 @@ export interface MessageProps {
 const Message = (props: MessageProps) => {
   const {
     renderMessageContent = () => null,
+    renderMessageAuthor,
     onAvatarClick,
     renderAvatarCard,
     avatarCardPlacement,
@@ -179,7 +184,7 @@ const Message = (props: MessageProps) => {
         <div className="Message-inner">
           {isRL && name && !user.hidUser && (
             <div className="Message-author">
-              {name} {showStatusDescription && msg.status_description}
+              {name} {renderMessageAuthor?.(msg)} {showStatusDescription && msg.status_description}
             </div>
           )}
           <div className="Message-content" role="alert" aria-live="assertive" aria-atomic="false">

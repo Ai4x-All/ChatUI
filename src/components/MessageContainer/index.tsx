@@ -12,6 +12,7 @@ const listenerOpts = canUse('passiveListener') ? { passive: true } : false;
 export interface MessageContainerProps {
   messages: MessageProps[];
   renderMessageContent: (message: MessageProps) => React.ReactNode;
+  renderMessageAuthor?: MessageProps['renderMessageAuthor'];
   isTyping?: boolean;
   loadMoreText?: string;
   onRefresh?: () => Promise<any>;
@@ -78,6 +79,7 @@ export const MessageContainer = React.forwardRef<MessageContainerHandle, Message
       onScroll,
       renderBeforeMessageList,
       renderMessageContent,
+      renderMessageAuthor,
       onBackBottomShow,
       onBackBottomClick,
       onUnreadClick,
@@ -278,6 +280,7 @@ export const MessageContainer = React.forwardRef<MessageContainerHandle, Message
                   <Message
                     {...msg}
                     renderMessageContent={renderMessageContent}
+                    renderMessageAuthor={renderMessageAuthor}
                     onAvatarClick={onAvatarClick}
                     renderAvatarCard={renderAvatarCard}
                     avatarCardPlacement={avatarCardPlacement}

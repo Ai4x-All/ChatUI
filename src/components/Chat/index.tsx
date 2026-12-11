@@ -155,6 +155,7 @@ export const Chat = React.forwardRef<HTMLDivElement, ChatProps>((props, ref) => 
     messages = [],
     isTyping,
     renderMessageContent,
+    renderMessageAuthor,
     onBackBottomShow,
     onBackBottomClick,
     onUnreadClick,
@@ -270,6 +271,7 @@ export const Chat = React.forwardRef<HTMLDivElement, ChatProps>((props, ref) => 
           isTyping={isTyping}
           renderBeforeMessageList={renderBeforeMessageList}
           renderMessageContent={renderMessageContent}
+          renderMessageAuthor={renderMessageAuthor}
           onRefresh={onRefresh}
           onScroll={onScroll}
           onBackBottomShow={onBackBottomShow}

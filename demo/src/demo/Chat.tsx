@@ -17,6 +17,7 @@ import Chat, {
   QuickReplyItemProps,
   RateActions,
   ScrollView,
+  Tag,
   ToolbarItemProps,
   useMessages,
   useQuickReplies,
@@ -91,6 +92,11 @@ const initialMessages: MessageWithoutId[] = [
       avatar: 'https://gw.alicdn.com/imgextra/i2/O1CN01fPEB9P1ylYWgaDuVR_!!6000000006619-0-tps-132-132.jpg',
       // name: '小小蜜',
     },
+  },
+  {
+    type: 'text',
+    content: { text: '用 renderMessageAuthor 将人员状态显示为标签。' },
+    user: { name: '小林', presenceLabel: '在线' },
   },
 ];
 
@@ -449,6 +455,9 @@ export default () => {
       wideBreakpoint="800px"
       messages={messages}
       renderMessageContent={renderMessageContent}
+      renderMessageAuthor={({ user }) => (
+        user?.presenceLabel ? <Tag color="success">{user.presenceLabel}</Tag> : null
+      )}
       onAvatarClick={(msg) => console.log('点击头像', msg.user)}
       renderAvatarCard={renderAvatarCard}
       quickReplies={quickReplies}
