@@ -45,6 +45,10 @@ export interface MessageProps {
    */
   position?: 'left' | 'right' | 'center' | 'pop';
   /**
+   * 头像 圆形/方形 默认圆形
+   */
+  shape?: 'square' | 'circle';
+  /**
    * 是否显示时间
    */
   hasTime?: boolean;
@@ -82,7 +86,7 @@ const Message = (props: MessageProps) => {
     avatarCardPlacement,
     ...msg
   } = props;
-  const { type, content, user = {}, _id: id, position = 'left', hasTime = true, createdAt } = msg;
+  const { type, content, user = {}, _id: id, position = 'left', hasTime = true, createdAt, shape } = msg;
   const { name, avatar } = user;
   const statusExpiresAt = (msg.createdAtTime ?? 0) + 3 * 60 * 1000;
   const canShowStatus = user.type === 'agent'
@@ -153,7 +157,7 @@ const Message = (props: MessageProps) => {
         {isRL && avatar && (
           <Avatar
             src={avatar}
-            shape="square"
+            shape={shape || 'circle'}
             alt={name}
             url={user.url}
             className={user.hidUser ? 'Opacity_0' : ''}
